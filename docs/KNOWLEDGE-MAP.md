@@ -3,7 +3,7 @@
 
 ## In this repo
 
-- `micromoth.py` — the entire framework (289 lines, stdlib only): QuantumCircuit builder + dense statevector `simulate()`; the receipt lane's sealed subject.
+- `micromoth.py` — the entire framework (one file, stdlib only): QuantumCircuit builder + dense statevector `simulate()`; the receipt lane's sealed subject.
 - `AUDIT.md` — the import-baseline audit: provenance (upstream 404 → self-governing), seal-time checks, per-receipt summaries exp001–exp007, canonical-home amendment (2026-09-30).
 - `receipts/import-baseline.json` — sha256 per tracked file at seal; regenerable via tools; never hand-edit.
 - `receipts/exp001..exp022` — 22 sealed experiment receipts (`micromoth-quilt/exp-receipt@v1`); exp012–exp022 have subdirectories with `*.telemetry.*.jsonl`, `*.results.json`, and the generating `*.py` kept beside the outputs.

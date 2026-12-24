@@ -6,7 +6,7 @@ The paths that matter, file by file:
 
 | Path | What it is |
 |---|---|
-| `micromoth.py` | The whole framework (289 lines, stdlib only): `QuantumCircuit` + `simulate()`. The canonical template the ports are built from. |
+| `micromoth.py` | The whole framework (one file, stdlib only): `QuantumCircuit` + `simulate()`. The canonical template the ports are built from. |
 | `receipts/import-baseline.json` | The sealed import baseline: sha256 per tracked file, self-exclusion recorded. Regenerate with `tools/import_manifest.py`; never hand-edit. |
 | `AUDIT.md` | The audit receipt: provenance (upstream 404'd → self-governing), live checks at seal, per-receipt summaries for exp001–exp007, canonical-home amendment. |
 | `docs/CELL-MAPPING.md` | DESIGN receipt (two stacked layers): op inventory, five-opcode mapping, determinism hole, x·x nuance, executable pins list. |
@@ -113,7 +113,7 @@ key from config; keys arrive at runtime via `setApiKey` or a server-side
 python3 -m pytest tests/ -q
 ```
 
-Green means: 256 passing pins — import baseline structure, cell-mapping
+Green means: every pin passes — import baseline structure, cell-mapping
 doc≡dispatch equivalence, collapse-ledger id re-derivation + tamper naming +
 live re-execution, all 22 experiment receipts, grader-blindspot and widening
 pins. The import-baseline pin (`test_import_baseline.py::

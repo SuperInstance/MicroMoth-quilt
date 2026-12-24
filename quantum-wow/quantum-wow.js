@@ -5,7 +5,8 @@
 //
 //   - a genuine quantum-simulated random seed / coin flip, click-and-play,
 //     with NO API key required (it runs a real (simulated) quantum circuit
-//     — Hadamard gates + measurement — locally, via MicroMoth), and
+//     — Hadamard gates + measurement — locally, via MicroMoth; the sampling
+//     is Math.random(), so it is not a source for keys or secrets), and
 //   - an optional upgrade path: if a visitor supplies their own Moth Quantum
 //     API key (https://platform.mothquantum.com), the same calls are routed
 //     to real IBM-hardware quantum measurements instead. If that call fails
@@ -155,7 +156,10 @@ function extractBits(resultJson, nbits) {
         JSON.stringify(resultJson?.result?.output?.entropy ?? {}).slice(0, 500)
       );
     }
-    const bits = coerceToBits(random.hex) || coerceToBits(random.bits);
+    // `hex` is hex even when its digits happen to be only 0s and 1s.
+    const bits =
+      (typeof random.hex === 'string' ? hexToBits(random.hex.replace(/^0x/, '')) : null) ||
+      coerceToBits(random.bits);
     if (bits && bits.length >= nbits) return bits.slice(0, nbits);
   }
 

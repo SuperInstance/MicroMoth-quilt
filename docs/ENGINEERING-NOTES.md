@@ -69,13 +69,14 @@ cell-id lists. The simulator never knows the ledger exists.
 5. **Immutability of sealed receipts.** Experiment receipts are append-only
    history; amendments live in AUDIT.md prose (e.g. the canonical-home
    note), not in edited receipts.
-6. **The engine is unmodified.** Receipts record micromoth.py's sha256
-   (`bbd10ac2…`, matching the baseline manifest); the receipt lane observes
-   the simulator through its public surface and the global RNG only.
+6. **The engine has one alteration.** `simulate()` takes an optional `rng`
+   used only for shot sampling. Receipts minted before it record the old
+   `micromoth.py` sha256 (`bbd10ac2…`); the receipt lane passes a seeded
+   `rng` and leaves the global one alone.
 
 ## Failure modes & blast radius
 
-- **Manifest drift (present today):** tracked files added/edited without
+- **Manifest drift:** tracked files added/edited without
   re-seal → the pin and `--check` fail loudly with the exact rows. Blast
   radius: one test; no runtime path consults the manifest. Remedy: regenerate
   and commit.
