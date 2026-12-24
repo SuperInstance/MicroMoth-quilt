@@ -3,7 +3,7 @@
 ## One-paragraph value statement
 
 MicroMoth-quilt is the fleet's reference implementation of "honest quantum
-simulation": a 289-line, zero-dependency quantum simulator (a maintained
+simulation": a one-file, zero-dependency quantum simulator (a maintained
 MicroQiskit fork) wrapped in a receipt discipline that makes every run
 attestable and re-executable — every cell id re-derives from the bodies, so
 a naive edit is named rather than laundered. It is not tamper-evident: no

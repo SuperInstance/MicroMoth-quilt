@@ -4,7 +4,7 @@
 ## Identity (2 sentences)
 
 MicroMoth-quilt is the smallest, most feature-poor quantum computing framework
-(a maintained fork of MicroQiskit, ~289 lines of dependency-free Python in
+(a maintained fork of MicroQiskit, about 300 lines of dependency-free Python in
 `micromoth.py`) with a SuperInstance fleet lane bolted on top that treats every
 quantum circuit as a hash-chained receipt ledger. The feature-poverty is the
 design point: nine executable operations, a dense statevector simulator you can
@@ -46,7 +46,7 @@ print(micromoth.simulate(q, shots=256, get='counts'))
 # 2. The pin suite (pytest needed; run from repo root):
 python3 -m pip install pytest        # only for the test suite
 python3 -m pytest tests/ -q
-# -> 256 passed — green since the wave-69 re-seal; the import-baseline pin is
+# -> all pass (358 when this was last run); the import-baseline pin is
 #    the tripwire (drift turns it RED again, see gotchas).
 
 # 3. The seeded collapse-receipt tool (self-check, prints a receipt):
@@ -55,7 +55,7 @@ python3 tools/collapse_ledger.py
 
 # 4. The manifest drift checker:
 python3 tools/import_manifest.py --check
-# -> exit 0: SEAL OK: sealed=508 tracked=508 unsealed=0 drifted=0 orphaned=0
+# -> exit 0: SEAL OK: sealed=N tracked=N unsealed=0 drifted=0 orphaned=0
 #    (any unsealed/drifted file is named, with the re-seal remedy).
 ```
 
@@ -67,7 +67,7 @@ at runtime; never committed; degrades to local simulation on any failure).
 
 1. `README.md` — the two-identity statement (simulator + receipt lane) and the
    addition table; the upstream README below it is preserved verbatim.
-2. `micromoth.py` — 289 lines, the whole framework. Read it; that IS the spec.
+2. `micromoth.py` — the whole framework. Read it; that IS the spec.
 3. `docs/CELL-MAPPING.md` — the design receipt mapping quantum ops to quilt
    cells, the nine-op inventory, and the determinism hole (two stacked layers).
 4. `AUDIT.md` — the import baseline: provenance, what was verified at seal,
@@ -155,10 +155,9 @@ at runtime; never committed; degrades to local simulation on any failure).
 - Keep the import manifest sealed: after any intentional tree change, re-run
   `python3 tools/import_manifest.py` and commit the manifest WITH the change
   (the wave-69 close re-sealed the docs layer + README drift).
-- PROOF statevector witness cell at a TICK — the next cell in the ledger
-  (README roadmap). `tools/collapse_ledger.py` does LINK/BIND/EFFECT; PROOF
-  (rounded-amplitude sha256 witness) is specced in CELL-MAPPING.md and
-  implemented in the sibling `quilt-qcells`, not here.
+- PROOF statevector witness cells at a TICK are implemented here:
+  `tools/state_witness.py` and `tools/cell_receipts.py`. VIEW cells from
+  CELL-MAPPING.md are not emitted by any tool on the default branch.
 - The quilt-native plugin lane coordinates with `quilt-qcells` (wave 49)
   rather than duplicating it — the "sibling-port gate" in the README.
 - Selfplay next probes (experiments/selfplay/SUMMARY.md): crx-only-path and
